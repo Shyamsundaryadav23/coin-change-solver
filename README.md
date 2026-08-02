@@ -1,10 +1,19 @@
-# 🪙 Coin Change Solver
+# Coin Change Solver
 
-A Streamlit application that compares **Greedy**, **Dynamic Programming (Bottom-Up)**, and **Recursion (Brute-Force)** algorithms for the classic Coin Change problem.
+A Streamlit application that compares three strategies for the classic Coin Change problem:
+- **Greedy**
+- **Dynamic Programming (Bottom-Up)**
+- **Recursion (Brute-Force + memoisation)**
 
-## 📦 Setup & Run
+The app shows per-algorithm coin counts, time measurements, and highlights when Greedy is suboptimal.
 
-### 1. Install Python (3.10+)
+## Screenshot
+
+![Coin Change Solver screenshot](assests/image.png)
+
+## Setup & Run
+
+### 1. Install Python
 Make sure you have Python 3.10 or later installed.
 
 ### 2. Install dependencies
@@ -17,48 +26,56 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app will open automatically at `http://localhost:8501`
+Then open the browser at `http://localhost:8501` if it does not open automatically.
 
----
+## Key Features
 
-## 🚀 Features
+- **Algorithm comparison:** Greedy, DP Bottom-Up, and Recursion with memoisation
+- **Optimality analysis:** Detects when Greedy is not optimal
+- **Coin reconstruction:** Shows exact coins used by Greedy and DP
+- **Performance timing:** Compare algorithm runtime for each input
+- **User-friendly validation:** Handles empty input, duplicate coins, and invalid values
+- **DP table viewer:** Optionally display the full DP state table
 
-| Feature | Details |
-|---|---|
-| Algorithms | Greedy · DP Bottom-Up · Recursion (memoised) |
-| Coin Reconstruction | Greedy & DP show which coins were used |
-| Execution Timing | Millisecond precision for each algorithm |
-| Comparison Table | Side-by-side summary with optimality flag |
-| DP Table Viewer | Optional display of the full DP array |
-| Input Validation | No negatives, no empty inputs, deduplication |
-| Greedy-fail Detection | Warns when greedy is suboptimal or fails |
+## How to Use
 
----
+1. Enter coin values separated by commas (for example: `1,5,10,25`).
+2. Enter the target amount.
+3. Click **Solve**.
+4. Review the results for each algorithm and the summary comparison.
 
-## 🧮 Algorithm Summary
+## Algorithm Summary
 
 ### Greedy
-- Sort coins descending; greedily pick the largest fitting coin.
-- **Not always optimal** — e.g. coins `[1,3,4]`, amount `6`: greedy uses 3 coins (4+1+1), DP uses 2 (3+3).
-- Time complexity: O(n log n + amount/min_coin)
+- Chooses the largest coin first and continues until the amount is met.
+- Fast, but not guaranteed optimal for every coin set.
+- Example failure case: coins `[1,3,4]`, amount `6`.
 
 ### Dynamic Programming (Bottom-Up)
-- Build `dp[0..amount]`; `dp[i] = min coins` for amount `i`.
-- Track `parent[i]` to reconstruct the exact coins used.
-- **Always optimal.** Time: O(amount × |coins|), Space: O(amount)
+- Computes the minimum coins for every intermediate amount.
+- Reconstructs the optimal coin combination.
+- Always finds the optimal solution.
 
 ### Recursion (Brute-Force + Memoisation)
-- Recursively try every coin; cache results in a memo dict.
-- **Always optimal.** Same asymptotic complexity as DP.
-- Coin breakdown not reconstructed (count only).
+- Explores combinations recursively and caches results.
+- Also finds the optimal solution.
+- Useful for comparison, but less efficient than DP for large amounts.
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
-coin_change_solver/
+Coin Change/
 ├── app.py            # Main Streamlit application
 ├── requirements.txt  # Python dependencies
-└── README.md         # This file
+├── README.md         # Project documentation
+├── .gitignore        # Files and folders to ignore in git
+├── COMMITS.md        # Commit history notes
+├── assests/          # Screenshot image folder
+│   └── image.png
+└── venv/             # Local Python virtual environment (ignored)
 ```
+
+## Notes
+
+- Keep the `venv/` directory out of version control.
+- If the screenshot does not appear, verify the file path is `assests/image.png`.
