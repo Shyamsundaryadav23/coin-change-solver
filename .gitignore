@@ -1,0 +1,54 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+ENV/
+.env
+.venv/
+
+# VS Code settings
+.vscode/
+
+# JetBrains IDEs
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Pytest cache
+.pytest_cache/
+
+# Mypy
+.mypy_cache/
+
+# Streamlit
+.streamlit/
+
+# Logs
+*.log
+
+# Compiled binaries and executables
+*.exe
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+*~
+*.swp
+
