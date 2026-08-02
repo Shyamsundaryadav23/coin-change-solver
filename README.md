@@ -1,11 +1,20 @@
 # 🪙 Coin Change Solver
 
-A Streamlit application that compares **Greedy**, **Dynamic Programming (Bottom-Up)**, and **Recursion (Brute-Force)** algorithms for the classic Coin Change problem.
+A Streamlit app that compares three approaches for the classic Coin Change problem:
+- **Greedy**
+- **Dynamic Programming (Bottom-Up)**
+- **Recursion (Brute-Force + Memoisation)**
+
+It shows coin counts, execution time, and whether the greedy choice is optimal.
+
+## 📸 Screenshot
+
+![Coin Change Solver screenshot](assests/image.png)
 
 ## 📦 Setup & Run
 
-### 1. Install Python (3.10+)
-Make sure you have Python 3.10 or later installed.
+### 1. Install Python
+Ensure Python 3.10 or later is installed.
 
 ### 2. Install dependencies
 ```bash
@@ -17,48 +26,56 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app will open automatically at `http://localhost:8501`
-
----
+Then open the browser at `http://localhost:8501` if it does not open automatically.
 
 ## 🚀 Features
 
-| Feature | Details |
-|---|---|
-| Algorithms | Greedy · DP Bottom-Up · Recursion (memoised) |
-| Coin Reconstruction | Greedy & DP show which coins were used |
-| Execution Timing | Millisecond precision for each algorithm |
-| Comparison Table | Side-by-side summary with optimality flag |
-| DP Table Viewer | Optional display of the full DP array |
-| Input Validation | No negatives, no empty inputs, deduplication |
-| Greedy-fail Detection | Warns when greedy is suboptimal or fails |
+- **Algorithm comparison:** Greedy, DP Bottom-Up, and Recursive memoised solver.
+- **Optimality alert:** Detects when Greedy is suboptimal.
+- **Coin breakdown:** Shows coins used by Greedy and DP.
+- **Performance timing:** Displays runtime for each algorithm.
+- **Input validation:** Handles invalid values, empty input, and duplicate coins.
+- **DP table viewer:** Optional display of the full DP table state.
 
----
+## 🧮 How to Use
 
-## 🧮 Algorithm Summary
+1. Enter coin values separated by commas, for example: `1,5,10,25`
+2. Enter the target amount.
+3. Click **Solve**.
+4. Review each algorithm's result and comparison summary.
+
+## 🧠 Algorithm Summary
 
 ### Greedy
-- Sort coins descending; greedily pick the largest fitting coin.
-- **Not always optimal** — e.g. coins `[1,3,4]`, amount `6`: greedy uses 3 coins (4+1+1), DP uses 2 (3+3).
-- Time complexity: O(n log n + amount/min_coin)
+- Picks the largest available coin at each step.
+- Fast, but not always optimal for every coin system.
+- Example failure case: coins `[1,3,4]`, amount `6`.
 
 ### Dynamic Programming (Bottom-Up)
-- Build `dp[0..amount]`; `dp[i] = min coins` for amount `i`.
-- Track `parent[i]` to reconstruct the exact coins used.
-- **Always optimal.** Time: O(amount × |coins|), Space: O(amount)
+- Builds a table of minimum coins for each amount.
+- Reconstructs the optimal coin combination.
+- Always returns an optimal solution.
 
 ### Recursion (Brute-Force + Memoisation)
-- Recursively try every coin; cache results in a memo dict.
-- **Always optimal.** Same asymptotic complexity as DP.
-- Coin breakdown not reconstructed (count only).
-
----
+- Searches combinations recursively and caches results.
+- Also finds the optimal solution, but can be slower for large amounts.
 
 ## 📁 Project Structure
 
 ```
-coin_change_solver/
-├── app.py            # Main Streamlit application
-├── requirements.txt  # Python dependencies
-└── README.md         # This file
+Coin Change/
+├── .gitignore         # Files to ignore in git
+├── COMMITS.md         # Optional commit history notes
+├── README.md          # Project documentation
+├── app.py             # Main Streamlit application
+├── assests/           # Screenshot image folder
+│   └── image.png
+├── requirements.txt   # Python dependencies
+└── venv/              # Local Python virtual environment (ignored)
 ```
+
+## ✅ Notes
+
+- The `venv/` folder should not be committed to Git.
+- Use `git add README.md .gitignore app.py requirements.txt assests/image.png` for clean commits.
+- If the screenshot does not render, verify the path `assests/image.png`.
